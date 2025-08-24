@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Interview X Agent",
+  "version": "1.0",
+  "description": "Discreet AI assistant for interviews",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://localhost:5000/*",
+    "https://meet.google.com/*",
+    "https://app.skype.com/*",
+    "https://*.zoom.us/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://app.skype.com/*",
+        "https://*.zoom.us/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "ix.png",
+      "32": "ix.png",
+      "48": "ix.png",
+      "128": "ix.png"
+    }
+  },
+  "icons": {
+    "16": "ix.png",
+    "32": "ix.png",
+    "48": "ix.png",
+    "128": "ix.png"
+  },
+  "web_accessible_resources": [{
+    "resources": ["ix.png"],
+    "matches": ["<all_urls>"]
+  }]
+}

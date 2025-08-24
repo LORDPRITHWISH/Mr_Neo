@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Neo meeting Agent</title>
+  <style>
+    body {
+      width: 250px;
+      padding: 15px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #2c3e50 0%, #1a2530 100%);
+      color: #ecf0f1;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #34495e;
+      padding-bottom: 10px;
+    }
+    .logo {
+      width: 24px;
+      height: 24px;
+      margin-right: 10px;
+      filter: invert(1);
+    }
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .status-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+    .active {
+      background-color: #2ecc71;
+      box-shadow: 0 0 5px #2ecc71;
+    }
+    .inactive {
+      background-color: #e74c3c;
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    #start {
+      background-color: #3498db;
+      color: white;
+    }
+    #start:hover {
+      background-color: #2980b9;
+    }
+    #stop {
+      background-color: #e74c3c;
+      color: white;
+    }
+    #stop:hover {
+      background-color: #c0392b;
+    }
+    .settings {
+      margin-top: 15px;
+      border-top: 1px solid #34495e;
+      padding-top: 10px;
+    }
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    label {
+      font-size: 13px;
+    }
+    select {
+      background-color: #34495e;
+      color: white;
+      border: 1px solid #2c3e50;
+      border-radius: 3px;
+      padding: 3px;
+    }
+    .footer {
+      margin-top: 15px;
+      font-size: 11px;
+      color: #95a5a6;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="ix.png" class="logo" alt="Interview X Logo">
+    <h1>Neo Meeting Agent</h1>
+  </div>
+  
+  <div class="status">
+    <div class="status-indicator inactive" id="status-indicator"></div>
+    <span id="status-text">Inactive</span>
+  </div>
+  
+  <div class="controls">
+    <button id="start">Start Agent</button>
+  </div>
+  
+  <div class="footer">
+    <p>Neo Meeting Agent v1.0</p>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
